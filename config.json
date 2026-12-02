@@ -1,0 +1,39 @@
+{
+  "_doc": "Configuration du moniteur. Les réglages d'alerte et de mode d'alimentation sont relus toutes les 10 s environ ; les autres au redémarrage du moniteur.",
+  "thermal_zone_fallback_substring": "cpu",
+  "_doc_zone": "Filtre sur le nom de la zone thermique ACPI à lire. Si aucune zone ne contient « cpu », mettre un fragment d'un nom listé par : Get-Counter -ListSet * | Where-Object CounterSetName -match 'thermal|thermique'.",
+  "poll_seconds": 2,
+  "_doc_poll": "Intervalle entre deux mesures (s).",
+
+  "alert_celsius": 95,
+  "_doc_alert": "Seuil de la fenêtre d'alerte (°C). Réglable aussi par clic droit sur le bloc de la barre des tâches, puis « Alerte de température… ».",
+  "alert_rearm_hysteresis": 3,
+  "_doc_rearm": "L'alerte se réarme quand la température redescend sous seuil - 3 °C.",
+  "alert_repeat_minutes": 10,
+  "_doc_repeat": "Si l'alerte a été fermée alors que la machine reste au-dessus du seuil, elle se réaffiche après ce délai (min).",
+
+  "power_modes_auto": true,
+  "_doc_modes": "true = le mode d'alimentation de Windows 11 (Paramètres > Système > Alimentation > Mode d'alimentation) suit la température. Le moniteur n'agit qu'au changement de palier : un mode choisi à la main reste en place jusqu'au palier suivant.",
+  "mode_efficiency_above_celsius": 95,
+  "mode_balanced_above_celsius": 90,
+  "mode_performance_below_celsius": 85,
+  "_doc_paliers": "« Meilleure efficacité énergétique » dès 95 °C, « Équilibré » dès 90 °C, « Meilleures performances » sous 85 °C. Entre 85 et 90 °C, le mode en place est conservé.",
+  "mode_step_down_seconds": 60,
+  "_doc_step_down": "La montée vers l'économie est immédiate. La redescente vers un mode plus performant attend que la température reste au niveau requis pendant ce délai (s), pour ne pas osciller sur un pic.",
+
+  "taskbar_text": true,
+  "_doc_text": "true = bloc texte de deux lignes posé sur la barre des tâches (T°C, RAM, CPU, GPU). false = icône ronde de température dans la zone de notification.",
+  "taskbar_text_font_pt": 7,
+  "taskbar_text_anchor": "left",
+  "taskbar_text_position": { "left": null, "top": null },
+  "_doc_text_pos": "null = position automatique selon taskbar_text_anchor : left (bord gauche de la barre) ou tray (à gauche de la flèche ^). Le bloc se déplace à la souris ; sa position est alors enregistrée ici.",
+
+  "critical_celsius": 90,
+  "warn_offset_below_kill": 5,
+  "_doc_icon": "Couleurs de l'icône ronde : rouge dès critical - kill_offset, orange 5 °C avant, jaune 10 °C avant encore.",
+  "kill_offset_below_critical": 2,
+  "kill_target_process_names": [],
+  "kill_target_window_title_contains": "",
+  "kill_dry_run": true,
+  "_doc_kill": "Option : arrêter de force des processus (noms sans .exe) ou des fenêtres (fragment de titre) dès critical - kill_offset (88 °C par défaut). Liste vide = désactivé. kill_dry_run = true : le journal note ce qui serait arrêté, sans rien arrêter."
+}
